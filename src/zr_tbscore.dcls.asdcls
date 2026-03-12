@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_TBSCORE'
+@MappingRole: true
+define role ZR_TBSCORE {
+  grant select on ZR_TBSCORE
+  where TRUE;
+}

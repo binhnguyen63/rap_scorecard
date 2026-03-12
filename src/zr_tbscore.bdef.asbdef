@@ -1,0 +1,50 @@
+managed implementation in class ZBP_R_TBSCORE unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_TBSCORE alias ZrTbscore
+persistent table ZTB_SCORE
+extensible
+draft table ZTBSCORE_D
+etag master LastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( readonly )
+   ScoreID,
+   CreatedBy,
+   CreatedAt,
+   LastChangedBy,
+   LastChangedAt;
+
+  field ( numbering : managed )
+   ScoreID;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZTB_SCORE corresponding extensible
+  {
+    ScoreID = SCORE_ID;
+    BusinessPartner = BUSINESS_PARTNER;
+    SupplierName = SUPPLIER_NAME;
+    Country = COUNTRY;
+    City = CITY;
+    Score = SCORE;
+    RiskLevel = RISK_LEVEL;
+    Notes = NOTES;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+}

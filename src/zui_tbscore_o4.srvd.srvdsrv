@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service Definition for ZC_TBSCORE'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_TBSCORE'
+  }
+}
+define service ZUI_TBSCORE_O4 provider contracts odata_v4_ui {
+  expose ZC_TBSCORE;
+}
